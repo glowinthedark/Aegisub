@@ -565,7 +565,7 @@ void DialogStyleManager::CopyToClipboard(wxListBox *list, T const& v) {
 
 	std::string data;
 	for(size_t i = 0; i < selections.size(); ++i) {
-		if (i) data += "\r\n";
+		if (i) data += "\n";
 		AssStyle *s = v[selections[i]];
 		s->UpdateData();
 		data += s->GetEntryData();
@@ -671,7 +671,7 @@ void DialogStyleManager::OnCurrentDelete() {
 }
 
 void DialogStyleManager::OnCurrentImport() {
-	auto filename = OpenFileSelector(_("Open Subtitles File"), "Path/Last/Subtitles", "", "", SubtitleFormat::GetWildcards(0), this);
+	auto filename = OpenFileSelector(c, _("Open Subtitles File"), "Path/Last/Subtitles", "", "", SubtitleFormat::GetWildcards(0), this);
 	if (filename.empty()) return;
 
 	std::string charset;

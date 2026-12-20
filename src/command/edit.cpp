@@ -530,7 +530,7 @@ struct edit_font final : public Command {
 			if (font.GetStyle() != startfont.GetStyle())
 				do_set_tag("\\i", std::to_string(font.GetStyle() == wxFONTSTYLE_ITALIC));
 			if (font.GetUnderlined() != startfont.GetUnderlined())
-				do_set_tag("\\i", std::to_string(font.GetUnderlined()));
+				do_set_tag("\\u", std::to_string(font.GetUnderlined()));
 
 			return shift;
 		});
@@ -553,7 +553,7 @@ struct edit_find_replace final : public Command {
 static void copy_lines(agi::Context *c) {
 	SetClipboard(join(c->selectionController->GetSortedSelection()
 		| transformed(static_cast<std::string(*)(AssDialogue*)>([](AssDialogue *d) { return d->GetEntryData(); })),
-		"\r\n"));
+		"\n"));
 }
 
 static void delete_lines(agi::Context *c, wxString const& commit_message) {

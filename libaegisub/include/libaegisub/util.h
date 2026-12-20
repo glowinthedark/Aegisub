@@ -12,8 +12,11 @@
 // ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
+#pragma once
+
 #include <algorithm>
 #include <boost/range/irange.hpp>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -64,6 +67,9 @@ namespace agi::util {
 	/// @param name New name for the thread
 	void SetThreadName(const char *name);
 
+	/// Gets a unique identifier for the current thread
+	std::string ThreadId();
+
 	/// A thin wrapper around this_thread::sleep_for that uses std::thread on
 	/// Windows (to avoid having to compile boost.thread) and boost::thread
 	/// elsewhere (because libstdc++ 4.7 is missing it).
@@ -74,6 +80,11 @@ namespace agi::util {
 	bool any_of(Range&& r, Predicate&& p) {
 		return std::any_of(std::begin(r), std::end(r), std::forward<Predicate>(p));
 	}
+
+	/// Get the value of an environment variable
+	/// @param name Name of the variable
+	/// @return The value as UTF-8, or nullopt if the variable isn't set
+	std::optional<std::string> GetEnv(const char *name);
 
 	std::string ErrorString(int error);
 	void InitLocale();

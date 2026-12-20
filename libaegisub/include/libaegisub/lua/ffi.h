@@ -14,6 +14,8 @@
 //
 // Aegisub Project http://www.aegisub.org/
 
+#pragma once
+
 #include <libaegisub/type_name.h>
 
 #include <cstdlib>
@@ -49,6 +51,7 @@ void register_lib_table(lua_State *L, std::initializer_list<const char *> types,
 template<typename T>
 char *strndup(T const& str) {
 	char *ret = static_cast<char*>(malloc(str.size() + 1));
+	if (!ret) return nullptr;
 	memcpy(ret, str.data(), str.size());
 	ret[str.size()] = 0;
 	return ret;
